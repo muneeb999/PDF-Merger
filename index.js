@@ -42,9 +42,10 @@ const destination = './output/merged.pdf';
   await createSample('fileA', 10);
   await createSample('fileB', 3);
 })();
-const startTime = performance.now();
 
-mergePDFs(filesToMerge, destination);
-
-const endTime = performance.now();
-console.log(`Execution time: ${(endTime - startTime).toFixed(2)} ms`);
+(async () => {
+  const startTime = performance.now();
+  await mergePDFs(filesToMerge, destination);
+  const endTime = performance.now();
+  console.log(`Execution time: ${(endTime - startTime).toFixed(2)} ms`);
+})();
